@@ -61,7 +61,7 @@ Los cuatro quedan dentro de tolerancia respecto a la línea base. La diferencia 
 
 **Parte 6. Anexos**
 - [6.1 Archivos del repositorio](#61-archivos-del-repositorio)
-- [6.2 Capturas de la ejecución de la versión 1](#62-capturas-de-la-ejecución-de-la-versión-1)
+- [6.2 Capturas de una ejecución anterior (Leeds TOR)](#62-capturas-de-una-ejecución-anterior-leeds-tor)
 - [6.3 Referencias](#63-referencias)
 
 ---
@@ -662,7 +662,7 @@ A continuación, la radiografía kV de demostración que incluye pylinac, **ante
 
 Pylinac incluye clases para otros fantomas planares que se usan **exactamente igual**: `LeedsTORBlue`, `StandardImagingQC3` (MV), `StandardImagingQCkV`, `LasVegas` y `ElektaLasVegas` (MV, solo bajo contraste), `DoselabMC2kV`, `DoselabMC2MV`, `SNCkV`, `SNCMV`, `PTWEPIDQC`, `IBAPrimusA`.
 
-Las tablas siguientes vienen del análisis con **pylinac 3.48.0** sobre la imagen demo del Leeds TOR. Son idénticas a mi ejecución con pylinac 3.50.0 (`resultado_LeedsTOR.png` y `reporte_LeedsTOR.pdf`) y a las capturas del [anexo](#62-capturas-de-la-ejecución-de-la-versión-1).
+Las tablas siguientes vienen del análisis con **pylinac 3.48.0** sobre la imagen demo del Leeds TOR. Son idénticas a mi ejecución con pylinac 3.50.0 (`resultado_LeedsTOR.png` y `reporte_LeedsTOR.pdf`) y a las capturas del [anexo](#62-capturas-de-una-ejecución-anterior-leeds-tor).
 
 ### 3.4.2 Resumen numérico
 
@@ -1053,27 +1053,25 @@ Porque son modalidades distintas (kV y MV), con contrastes de sujeto distintos, 
 
 Todo está en la carpeta principal (sin subcarpetas) para que las imágenes se vean bien en GitHub.
 
+El trabajo usa **un solo programa de Python: `planar_phantom_v2.py`**. Las figuras numeradas (01 a 13) son imágenes ya hechas que ilustran el fundamento teórico: se construyeron una vez con los datos que calcula pylinac o son simulaciones didácticas, y no hace falta ejecutar nada para verlas.
+
 | Archivo | Para qué sirve |
 |---|---|
 | `README.md` | Este documento: ejecución, fundamento físico, explicación de cada estudio, imagen y reporte, y resultados |
 | `requirements.txt` | Librerías necesarias; se instalan con `py -3.12 -m pip install -r requirements.txt` |
-| `planar_phantom_v2.py` | **Script principal del examen.** Analiza Leeds TOR, SNC kV, SNC MV y Las Vegas y compara con la línea base. Solo se edita la sección `CONFIGURACION` |
-| `planar_phantom.py` | Primera versión: solo el Leeds TOR. Se conserva como referencia |
-| `fundamento_teorico.md` | Documento teórico original de la versión 1 (su contenido está integrado en este README) |
-| `fundamento_teorico_v2.md` | Documento teórico original de la versión 2 (su contenido está integrado en este README) |
-| `generar_figuras.py`, `generar_figuras_v2.py` | Regeneran las figuras 01–06 y 09–13 |
+| `planar_phantom_v2.py` | **El único script del trabajo.** Analiza Leeds TOR, SNC kV, SNC MV y Las Vegas y compara con la línea base. Solo se edita la sección `CONFIGURACION` |
 | `resultado_LeedsTOR.png`, `resultado_SNCkV.png`, `resultado_SNCMV.png`, `resultado_LasVegas.png` | **Mis resultados**: imagen analizada de cada fantoma ([Parte 3](#parte-3-por-qué-cada-estudio-y-qué-significa-cada-resultado)) |
 | `reporte_LeedsTOR.pdf`, `reporte_SNCkV.pdf`, `reporte_SNCMV.pdf`, `reporte_LasVegas.pdf` | **Mis resultados**: reporte PDF de pylinac de cada fantoma ([3.3](#33-cómo-leer-cualquier-reporte-pdf)) |
 | `01_imagen_cruda.png` … `06_visibilidad_rose.png` | Figuras del estudio Leeds TOR ([3.4](#34-estudio-1-leeds-tor-kv)) |
 | `07_snc_mv_analizada.png`, `08_las_vegas_analizada.png` | Figuras de los estudios MV ([3.6](#36-estudio-3-snc-mv-qa-mv-epid), [3.7](#37-estudio-4-las-vegas-mv-epid)) |
 | `09_…` a `13_….png` | Figuras de la física a fondo: contraste-detalle, simulación de Rose, rMTF y Nyquist, pico-valle, PIU frente a ruido |
-| `captura_figura1…5_*.png` | Capturas de la ejecución de la versión 1 en mi computadora ([6.2](#62-capturas-de-la-ejecución-de-la-versión-1)) |
+| `captura_figura1…5_*.png` | Capturas de una ejecución anterior en mi computadora ([6.2](#62-capturas-de-una-ejecución-anterior-leeds-tor)) |
 
 **Cómo subirlo a GitHub a mano:** crear un repositorio nuevo en github.com (botón **New**), entrar en **Add file → Upload files**, arrastrar **todos los archivos** de la carpeta (no la carpeta entera, para que queden en la raíz) y pulsar **Commit changes**. GitHub muestra este README como portada.
 
-## 6.2 Capturas de la ejecución de la versión 1
+## 6.2 Capturas de una ejecución anterior (Leeds TOR)
 
-Ejecución de `planar_phantom.py` en Windows con VS Code y pylinac 3.48.0. Los resultados son idénticos a los de las figuras del documento.
+Capturas de una ejecución anterior en Windows con VS Code y pylinac 3.48.0, cuando el análisis era solo del Leeds TOR. Los resultados son idénticos a los de las figuras del documento.
 
 **Imagen analizada (ventana "Figure 2")**
 
