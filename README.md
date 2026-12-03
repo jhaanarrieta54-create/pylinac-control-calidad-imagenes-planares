@@ -113,6 +113,23 @@ MTF en lp/mm. Las Vegas no tiene pares de líneas, por eso no tiene alto contras
 
 El MTF50 y las ROIs vistas coinciden exactamente con la línea base del script (que se tomó de estas mismas imágenes demo), así que los cuatro fantomas quedan dentro de tolerancia.
 
+**Qué significa cada valor del reporte PDF**
+
+| Valor (en el PDF) | Qué es | Cómo se lee |
+|---|---|---|
+| *Median Contrast* (contraste mediano) | Mediana del contraste de Michelson de las ROIs de bajo contraste: (I<sub>ROI</sub> − I<sub>fondo</sub>) / (I<sub>ROI</sub> + I<sub>fondo</sub>) | Cuánto se diferencia cada inserto del fondo. Depende del fantoma (Las Vegas tiene agujeros muy poco profundos, por eso 0.01) |
+| *Median CNR* (CNR mediano) | Relación contraste-ruido: diferencia de señal dividida por el ruido del fondo | Cuanto mayor, más fácil distinguir el inserto. Mezcla contraste y ruido |
+| *# Low contrast ROIs "seen"* | Número de ROIs cuya visibilidad de Rose supera el umbral (100) | Es el resultado clave de bajo contraste. En la imagen: verde = se ve, rojo = no se ve |
+| *Area* | Área del fantoma detectada por pylinac (mm²) | Sirve para comprobar que detectó bien el fantoma; si cambia mucho, la detección falló |
+| *MTF 80 % / 50 % / 30 %* | Frecuencia espacial (pares de líneas por mm) a la que la rMTF cae al 80, 50 y 30 % | Resolución espacial: más lp/mm = se ven detalles más finos. El MTF50 es el valor que se vigila en el control de calidad |
+| *File / Autor / Equipo / Notes* | Datos de la imagen y metadatos puestos en el script (`AUTOR`, `EQUIPO`) | Antes de entregar, cambia `AUTOR = "Tu nombre"` por tu nombre en el script |
+
+**Qué muestra cada imagen `resultado_<fantoma>.png`**
+
+- **Panel izquierdo**: la imagen del fantoma con las ROIs dibujadas. Círculo azul = borde detectado del fantoma; ROIs verdes = se ven; ROIs rojas = no se ven; cuadros de alto contraste = grupos de pares de líneas.
+- **Panel central (*Low-frequency Contrast*)**: contraste (morado) y CNR (azul) de cada ROI de bajo contraste, ordenadas de mayor a menor. La línea horizontal es el umbral de contraste 0.05.
+- **Panel derecho (*High-frequency rMTF*)**: rMTF frente a la frecuencia (lp/mm). La línea negra es el 50 %; donde la curva la corta está el MTF50. Las Vegas no tiene este panel.
+
 ### 3.2 Leeds TOR (kV)
 
 ![Resultado Leeds TOR](resultado_LeedsTOR.png)
@@ -180,6 +197,26 @@ Todo está en la carpeta principal (sin subcarpetas) para que las imágenes se v
 ├── 01_… a 13_….png               # figuras del fundamento teórico
 └── captura_*.png                 # capturas de la ejecución de la versión 1
 ```
+
+**Explicación de cada archivo**
+
+| Archivo | Para qué sirve |
+|---|---|
+| `README.md` | Esta portada: instalación, ejecución, resultados y su explicación |
+| `requirements.txt` | Lista de librerías necesarias; se instalan con `py -3.12 -m pip install -r requirements.txt` |
+| `planar_phantom_v2.py` | Script principal del examen. Analiza Leeds TOR, SNC kV, SNC MV y Las Vegas, imprime bajo contraste, alto contraste y uniformidad, y compara con la línea base. Solo se edita la parte `CONFIGURACION` |
+| `planar_phantom.py` | Primera versión: solo el fantoma Leeds TOR. Se conserva como referencia |
+| `fundamento_teorico.md` | Teoría base: atenuación, kV frente a MV, detector de panel plano, contraste, CNR, Rose, MTF, PIU, fantoma Leeds TOR, algoritmo de pylinac y preguntas de repaso |
+| `fundamento_teorico_v2.md` | Teoría a fondo de la versión 2: EPID, Rose, contraste-detalle, MTF y Nyquist, PIU, línea base y tolerancias |
+| `generar_figuras.py`, `generar_figuras_v2.py` | Regeneran las figuras 01–06 y 09–13 de los documentos de teoría |
+| `resultado_LeedsTOR.png`, `resultado_SNCkV.png`, `resultado_SNCMV.png`, `resultado_LasVegas.png` | Mis resultados: imagen analizada de cada fantoma (sección 3) |
+| `reporte_LeedsTOR.pdf`, `reporte_SNCkV.pdf`, `reporte_SNCMV.pdf`, `reporte_LasVegas.pdf` | Mis resultados: reporte PDF oficial de pylinac de cada fantoma |
+| `01_imagen_cruda.png` … `06_visibilidad_rose.png` | Figuras de la teoría base (Leeds TOR): imagen cruda, analizada, bajo contraste, rMTF, resumen y visibilidad de Rose |
+| `07_snc_mv_analizada.png`, `08_las_vegas_analizada.png` | Figuras de la versión 2 para los fantomas MV |
+| `09_…` a `13_….png` | Figuras de la teoría v2: contraste-detalle, simulación de Rose, rMTF y Nyquist, pico-valle, PIU frente a ruido |
+| `captura_figura1…5_*.png` | Capturas de pantalla de la ejecución de la versión 1 en mi computadora |
+
+**Cómo subirlo a GitHub a mano**: crea un repositorio nuevo en github.com (botón **New**), entra en **Add file → Upload files**, arrastra todos los archivos de esta carpeta (no la carpeta entera, para que queden en la raíz) y pulsa **Commit changes**. GitHub muestra este README como portada automáticamente.
 
 ---
 
